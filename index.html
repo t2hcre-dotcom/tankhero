@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ani Tank Pro: Tactical UI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="menu-hud">
+    <button onclick="showMenu()">Menu</button>
+  </div>
+
+  <div id="hud">
+    <div id="wave-text">S1</div>
+    <div id="gold-display">💰 0</div>
+    <div id="damage-stat" style="color: white; font-size: 12px;">⚔️ Sát Thương: 2</div>
+    <div id="speed-stat" style="color: white; font-size: 12px;">🏃‍♂️ Tốc Độ: 0.8</div>
+    <div id="hp-stat" style="color: white; font-size: 12px;">❤️ Máu: 20</div>
+    <div id="crit-stat" style="color: white; font-size: 12px;">💥 Chí Mạng: 10%</div>
+    <div class="hp-container" onclick="showCharacter()">
+      <div id="hp-bar"></div>
+      <div id="hp-text">20/20</div>
+    </div>
+
+    <div id="skills">
+      <div class="skill">Q<div id="q-cd" class="cd"></div>
+      </div>
+      <div class="skill">W<div id="w-cd" class="cd"></div>
+      </div>
+      <div class="skill">E<div id="e-cd" class="cd"></div>
+      </div>
+      <div class="skill">R<div id="r-cd" class="cd"></div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <div id="mobile-controls">
+    <div id="mobile-joystick">
+      <div class="joystick-base" id="joystick-base">
+        <div class="joystick-thumb" id="joystick-thumb"></div>
+      </div>
+    </div>
+    <div id="mobile-skills">
+      <button class="mobile-btn mobile-skill" data-skill="q">⚡</button>
+      <button class="mobile-btn mobile-skill" data-skill="w">🛡️</button>
+      <button class="mobile-btn mobile-skill" data-skill="e">💥</button>
+      <button class="mobile-btn mobile-skill" data-skill="r">🔥</button>
+    </div>
+    <button id="mobile-fire" class="mobile-btn mobile-fire">Bắn</button>
+  </div>
+
+  <div id="menu-start" class="menu">
+    <div class="box">
+      <h1 style="color: var(--neon); font-size: 48px; margin-bottom: 40px;">TANK NO ONE</h1>
+      <button onclick="startGame()">START</button>
+    </div>
+  </div>
+
+  <div id="menu-end" class="menu hidden">
+    <div class="box">
+      <h1 id="result-text" style="font-size: 36px;">MISSION OVER</h1>
+      <button onclick="location.reload()">CHƠI LẠI</button>
+    </div>
+  </div>
+
+  <div id="menu-main" class="menu hidden">
+    <div class="box">
+      <h1 style="color: var(--neon); font-size: 36px; margin-bottom: 20px;">Menu</h1>
+      <button onclick="newGame()">Tạo Ván Mới</button><br><br>
+      <label for="difficulty" style="color: white;">Độ Khó:</label>
+      <select id="difficulty" style="margin-left: 10px; background: #333; color: white; border: 1px solid var(--neon);">
+        <option value="easy">Dễ</option>
+        <option value="medium" selected>Trung Bình</option>
+        <option value="hard">Khó</option>
+      </select><br><br>
+      <label for="theme" style="color: white;">Giao Diện Map:</label>
+      <select id="theme" style="margin-left: 10px; background: #333; color: white; border: 1px solid var(--neon);">
+        <option value="default" selected>Mặc Định</option>
+        <option value="ice">Băng</option>
+        <option value="fire">Lửa</option>
+        <option value="forest">Rừng</option>
+      </select><br><br>
+      <button onclick="exitBrowser()">Thoát Trình Duyệt</button><br><br>
+      <button onclick="hideMenu()">Đóng Menu</button>
+    </div>
+  </div>
+
+  <div id="menu-character" class="menu hidden">
+    <div class="box">
+      <h1 style="color: var(--neon); font-size: 36px; margin-bottom: 20px;">Nhân Vật</h1>
+      <div id="character-avatar">
+        <div class="avatar-frame">
+          <div class="avatar-content">
+            <div class="player-sprite">🚀</div>
+            <div class="player-name">TANK HERO</div>
+          </div>
+        </div>
+      </div>
+      <button onclick="showEquipmentPopup()">Xem Trang Bị</button>
+      <button onclick="hideCharacter()" style="margin-top: 16px;">Đóng</button>
+    </div>
+  </div>
+
+  <div id="menu-equipment" class="menu hidden">
+    <div class="box">
+      <h1 style="color: var(--neon); font-size: 36px; margin-bottom: 20px;">Trang Bị</h1>
+      <div style="text-align: left;">
+        <div class="equipment-grid">
+          <div class="equip-card">
+            <div class="equip-icon">⚔️</div>
+            <strong>Vũ Khí</strong>
+            <p id="weapon-slot">Basic Cannon</p>
+          </div>
+          <div class="equip-card">
+            <div class="equip-icon">🛡️</div>
+            <strong>Giáp</strong>
+            <p id="armor-slot">Light Plating</p>
+          </div>
+          <div class="equip-card">
+            <div class="equip-icon">👢</div>
+            <strong>Chân</strong>
+            <p id="boots-slot">Standard Treads</p>
+          </div>
+          <div class="equip-card">
+            <div class="equip-icon">🔧</div>
+            <strong>Module</strong>
+            <p id="module-slot">Targeting Chip</p>
+          </div>
+        </div>
+        <div class="stats-panel">
+          <h2 style="margin-bottom: 12px; color: var(--neon);">Chỉ Số Hiện Tại</h2>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-icon">⚔️</span>
+              <span class="stat-label">Sát Thương:</span>
+              <span class="stat-value" id="equip-damage">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🏃‍♂️</span>
+              <span class="stat-label">Tốc Độ:</span>
+              <span class="stat-value" id="equip-speed">0.0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">❤️</span>
+              <span class="stat-label">Máu Tối Đa:</span>
+              <span class="stat-value" id="equip-hp">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">💥</span>
+              <span class="stat-label">Chí Mạng:</span>
+              <span class="stat-value" id="equip-crit">0%</span>
+            </div>
+          </div>
+        </div>
+        <div class="shop-panel">
+          <h2 style="margin-bottom: 12px; color: var(--neon);">Cửa Hàng</h2>
+          <p style="color: #cfefff; margin-bottom: 12px;">Vàng hiện tại: <span id="shop-gold">0</span></p>
+          <div class="shop-grid">
+            <button onclick="buyEquipment('weapon')">Mua Vũ Khí +2 Sát Thương (40 vàng)</button>
+            <button onclick="buyEquipment('armor')">Mua Giáp +5 Máu (35 vàng)</button>
+            <button onclick="buyEquipment('boots')">Mua Chân +0.1 Tốc Độ (30 vàng)</button>
+            <button onclick="buyEquipment('module')">Mua Module +5% Chí Mạng (45 vàng)</button>
+          </div>
+          <p id="shop-message" style="color: #6efcc3; font-size: 14px; margin-top: 12px; min-height: 18px;"></p>
+        </div>
+        <p style="color: #6efcc3; font-size: 14px; margin-top: 12px;">Nhận trang bị mới khi phá tường và thu nhặt rương,
+          trang bị tự động áp dụng.</p>
+      </div>
+      <button onclick="hideEquipmentPopup()" style="margin-top: 16px;">Đóng</button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
+
+</html>
